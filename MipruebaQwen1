@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Prueba Qwen</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .form-container {
+            margin: 20px 0;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e7f3ff;
+            border-left: 6px solid #2196F3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mi Prueba Qwen - Demostración de Capacidades</h1>
+        <p>Esta página demuestra integración de HTML, CSS, JavaScript y SQL en una única aplicación.</p>
+        
+        <div class="form-container">
+            <h2>Agregar Usuario</h2>
+            <input type="text" id="nombre" placeholder="Nombre">
+            <input type="text" id="email" placeholder="Email">
+            <button onclick="agregarUsuario()">Agregar Usuario</button>
+        </div>
+        
+        <div class="result" id="resultado">
+            <h3>Resultado de la operación:</h3>
+            <p>Esperando operación...</p>
+        </div>
+        
+        <div class="result">
+            <h3>Ejemplo de consulta SQL utilizada:</h3>
+            <pre>CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO usuarios (nombre, email) VALUES ('Nombre de ejemplo', 'ejemplo@correo.com');</pre>
+        </div>
+    </div>
+
+    <script>
+        // Esta función simula una operación que involucra SQL
+        function agregarUsuario() {
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            
+            if(nombre === '' || email === '') {
+                document.getElementById('resultado').innerHTML = '<h3>Resultado de la operación:</h3><p style="color: red;">Error: Por favor completa todos los campos</p>';
+                return;
+            }
+            
+            // Simulación de consulta SQL
+            const sqlQuery = `INSERT INTO usuarios (nombre, email) VALUES ('${nombre}', '${email}')`;
+            
+            // En una aplicación real, aquí se haría una llamada a un servidor
+            // para ejecutar la consulta SQL en la base de datos.
+            
+            document.getElementById('resultado').innerHTML = `
+                <h3>Resultado de la operación:</h3>
+                <p style="color: green;">Usuario agregado exitosamente</p>
+                <p><strong>Consulta SQL simulada:</strong> ${sqlQuery}</p>
+                <p><strong>Nombre:</strong> ${nombre}</p>
+                <p><strong>Email:</strong> ${email}</p>
+            `;
+            
+            // Limpiar campos
+            document.getElementById('nombre').value = '';
+            document.getElementById('email').value = '';
+        }
+        
+        // Ejemplo de uso de JavaScript para manipular el DOM
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Página cargada y lista para interactuar');
+        });
+    </script>
+</body>
+</html>
